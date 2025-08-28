@@ -38,9 +38,7 @@ public class StreamingController {
 
     @PostMapping
     public ResponseEntity<StreamingResponse> addStreaming(@RequestBody StreamingRequest streamingRequest){
-        Streaming newStreaming = StreamingMapper.toStreaming(streamingRequest);
-        Streaming saveStreaming = streamingService.addStream(newStreaming);
-
+        Streaming saveStreaming = streamingService.addStream(StreamingMapper.toStreaming(streamingRequest));
         return ResponseEntity.status((HttpStatus.CREATED)).body(StreamingMapper.toStreamingResponse(saveStreaming));
     }
 

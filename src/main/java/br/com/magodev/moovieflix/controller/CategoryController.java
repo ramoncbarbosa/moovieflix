@@ -36,9 +36,8 @@ public class CategoryController {
     }
 
     @PostMapping
-    public ResponseEntity<CategoryResponse> addCategory(@RequestBody CategoryRequest request){
-        Category newCategory = CategoryMapper.toCategory(request);
-        Category savedCategory = categoryService.addCategory(newCategory);
+    public ResponseEntity<CategoryResponse> addCategory(@RequestBody CategoryRequest categoryRequest){
+        Category savedCategory = categoryService.addCategory(CategoryMapper.toCategory(categoryRequest));
         return ResponseEntity.status(HttpStatus.CREATED).body(CategoryMapper.toCategoryResponse(savedCategory));
     }
 
