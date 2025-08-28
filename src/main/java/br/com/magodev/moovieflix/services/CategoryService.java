@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -18,9 +19,8 @@ public class CategoryService {
         return categoryRepository.findAll();
     }
 
-    public Category getCategoryById(Long id) {
-        return categoryRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Categoria não encontrada com id " + id));
+    public Optional<Category> getCategoryById(Long id) {
+        return categoryRepository.findById(id);
     }
 
     public Category addCategory(Category category) {
@@ -34,13 +34,13 @@ public class CategoryService {
         categoryRepository.delete(category);
     }
 
-    public Category updateCategory(Long id, Category updatedCategory) {
+    public Optional<Category> updateCategory(Long id, Category updatedCategory) {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Categoria não encontrada com id " + id));
 
         category.setName(updatedCategory.getName());
 
-        return categoryRepository.save(category);
+        return Optional.of(categoryRepository.save(category));
     }
 
 }
